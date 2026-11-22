@@ -8,25 +8,9 @@
       "aboutUs": "О нас",
       "becomePartner": "Партнёры"
     },
-    "buttonFinder": {
-      "title": "Поиск",
-      "ariaLabel": "Открыть поиск"
-    },
     "buttonMenu": {
       "title": "Меню",
       "ariaLabel": "Открыть выпадающее меню"
-    }
-  },
-  "finder": {
-    "inputPlaceholder": "Найти товары...",
-    "prompt": "Введите минимум 3 символа",
-    "buttonSearch": {
-      "title": "Поиск",
-      "ariaLabel": "Начать поиск товаров по запросу"
-    },
-    "buttonClose": {
-      "title": "Закрыть",
-      "ariaLabel": "Закрыть поиск"
     }
   },
   "textarea": {

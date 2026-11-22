@@ -8,7 +8,6 @@ import ShoppingBasketIcon from "@/components/icons/ShoppingBasketIcon";
 import React from "react";
 import {formatPhoneNumber} from "@/functions/format";
 import {Menu} from "../widgets/Menu";
-import {ButtonFinder} from "@/widgets/Header/widgets/ButtonFinder";
 
 interface HeaderProps {
 	phone1: string;
@@ -57,7 +56,6 @@ export const Header: React.FC<HeaderProps> = async ({ phone1, phone2 }) => {
 					>
 						<ShoppingBasketIcon className={styles.icon}/>
 					</a>
-					<ButtonFinder/>
 					<Menu links={links}/>
 				</nav>
 			</Container>

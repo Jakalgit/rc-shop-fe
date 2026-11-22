@@ -5,14 +5,11 @@ import React from "react";
 import "../styles/globals.css";
 import {getMessages} from "next-intl/server";
 import {NextIntlClientProvider} from "next-intl";
-import {ReduxProvider} from "@/store/ReduxProvider";
-import {RootState} from "@/store";
-import Finder from "@/components/Finder";
 import Footer from "@/components/Footer";
 import {getContacts} from "@/api/contacts/api";
 import {ProgressBar} from "@/widgets/ProgressBar";
 import {Header} from "@/widgets/Header";
-import {HeaderSearchSlot} from "@/widgets/HeaderSearch";
+import {HeaderSearch} from "@/widgets/HeaderSearch";
 import headerStackStyles from "@/widgets/HeaderSearch/ui/HeaderSearch.module.css";
 import Script from 'next/script';
 import {SupportChat} from "@/widgets/SupportChat";
@@ -104,12 +101,6 @@ export default async function RootLayout({
     ],
   };
 
-  const initialState: Partial<RootState> = {
-    finder: {
-      isOpen: false,
-    }
-  }
-
   return (
     <html lang={locale}>
     <head>
@@ -162,17 +153,14 @@ export default async function RootLayout({
         />
         <ProgressBar/>
         <NextIntlClientProvider messages={messages}>
-          <ReduxProvider initialState={initialState}>
-            <Finder/>
-            <div className={headerStackStyles.stack}>
-              <Header {...contacts}/>
-              <HeaderSearchSlot/>
-            </div>
-            <div className={headerStackStyles.pageOffset} aria-hidden="true"/>
-            <SupportChat/>
-            {children}
-            <Footer {...contacts}/>
-          </ReduxProvider>
+          <div className={headerStackStyles.stack}>
+            <Header {...contacts}/>
+            <HeaderSearch/>
+          </div>
+          <div className={headerStackStyles.pageOffset} aria-hidden="true"/>
+          <SupportChat/>
+          {children}
+          <Footer {...contacts}/>
         </NextIntlClientProvider>
         <noscript>
           <div>
