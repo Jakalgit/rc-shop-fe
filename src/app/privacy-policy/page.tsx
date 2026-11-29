@@ -1,10 +1,8 @@
 import {PrivacyPolicy} from "../Pages/PrivacyPolicy";
 import {getTranslations} from "next-intl/server";
 
-export async function generateMetadata({ params }: {params: Promise<{locale: string}>}) {
-	const { locale } = await params;
-
-	const t = await getTranslations({ locale, namespace: 'PrivacyPolicyPage' });
+export async function generateMetadata() {
+	const t = await getTranslations('PrivacyPolicyPage');
 
 	return {
 		title: t('title'),

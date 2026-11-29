@@ -13,10 +13,8 @@ import CompanyDesc from "@/components/CompanyDesc";
 import {getContacts} from "@/api/contacts/api";
 import {RichText} from "@/widgets/RichText";
 
-export async function generateMetadata({ params }: {params: Promise<{locale: string}>}) {
-	const { locale } = await params;
-
-	const t = await getTranslations({ locale, namespace: 'AboutUsPage' });
+export async function generateMetadata() {
+	const t = await getTranslations('AboutUsPage');
 
 	return {
 		title: t('title'),

@@ -67,13 +67,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({
-  children, params
+  children,
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
 }>) {
-
-  const locale = (await params).locale || 'ru';
 
   const messages = await getMessages();
   const contacts = await getContacts();
@@ -108,7 +105,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale}>
+    <html lang="ru">
     <head>
       <Script
         src="https://cdn.jsdelivr.net/npm/@cdek-it/widget@3"

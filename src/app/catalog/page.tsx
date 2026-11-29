@@ -1,10 +1,8 @@
 import {getTranslations} from "next-intl/server";
 import {Catalog} from "@/app/Pages/Catalog";
 
-export async function generateMetadata({ params }: {params: Promise<{locale: string}>}) {
-	const { locale } = await params;
-
-	const t = await getTranslations({ locale, namespace: 'CatalogPage' });
+export async function generateMetadata() {
+	const t = await getTranslations('CatalogPage');
 
 	return {
 		title: t('title'),

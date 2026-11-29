@@ -14,10 +14,8 @@ import {PageBlockResponse, PageEnum} from "@/api/page-blocks/types";
 import {RepairSlideResponse} from "@/api/repair-slider/types";
 import {RichText} from "@/widgets/RichText";
 
-export async function generateMetadata({ params }: {params: Promise<{locale: string}>}) {
-	const { locale } = await params;
-
-	const t = await getTranslations({ locale, namespace: 'RepairPage' });
+export async function generateMetadata() {
+	const t = await getTranslations('RepairPage');
 
 	return {
 		title: t('title'),
