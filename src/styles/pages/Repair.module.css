@@ -1,34 +1,145 @@
-
 .slider {
-    margin-top: 40px;
+    position: relative;
+    margin-top: 28px;
+}
+
+.frame {
+    position: relative;
+    height: 460px;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .sliderImage {
-    height: 500px;
     width: auto;
-    border-radius: 20px;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%);
 }
 
-.underSliderText {
-    font-size: 16px;
-    margin-top: 25px;
-    width: 40%;
+.nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 20px rgba(33, 33, 33, 0.14);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.navPrev {
+    left: 14px;
+}
+
+.navNext {
+    right: 14px;
+}
+
+.navIcon,
+.navIconPrev {
+    width: 22px;
+    height: 22px;
+    fill: var(--foreground-color-3);
+}
+
+.navIconPrev {
+    transform: scaleX(-1);
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(66, 66, 66, 0.22);
+    cursor: pointer;
+}
+
+.dotActive {
+    width: 22px;
+    background: var(--blue-color-1);
+}
+
+.lead {
+    max-width: 720px;
+    margin: 28px auto 0;
+    font-size: 18px;
+    line-height: 1.6;
     text-align: center;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.openButton {
+    width: 240px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--foreground-color);
+    color: white;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.openButton:hover {
+    transform: translateY(-1px);
+    background-color: #2f2f2f;
+}
+
+.note {
+    max-width: 760px;
+    margin: 36px auto 0;
+    padding: 22px 26px 24px;
+    border-radius: 18px;
+    background: var(--blue-color-3);
+}
+
+.note h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.note p {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.55;
 }
 
 .repairServicesSection {
     background-color: var(--blue-color-1);
     padding: 40px 0 50px;
-    margin-top: 9vh;
-}
-
-.repairServicesWrapper {
-    display: flex;
-    flex-wrap: wrap;
+    margin-top: 48px;
 }
 
 .popupButton {
-    margin-top: 50px;
+    margin-top: 0;
     width: 240px;
     height: 40px;
     border-radius: 10px;
@@ -75,22 +186,17 @@
 }
 
 @media (max-width: 1199px) {
-    .sliderImage {
-        height: 420px;
-        border-radius: 15px;
+    .frame {
+        height: 400px;
     }
 
-    .underSliderText {
-        width: 60%;
+    .lead {
+        max-width: 640px;
     }
 
     .repairServicesSection {
         padding: 25px 0 35px;
-        margin-top: 6vh;
-    }
-
-    .popupButton {
-        margin-top: 30px;
+        margin-top: 40px;
     }
 }
 
@@ -99,17 +205,22 @@
         margin-top: 20px;
     }
 
-    .sliderImage {
-        height: 360px;
+    .frame {
+        height: 320px;
     }
 
-    .underSliderText {
-        width: 75%;
+    .lead {
+        font-size: 16px;
+    }
+
+    .note {
+        margin-top: 28px;
+        padding: 18px 18px 20px;
     }
 
     .repairServicesSection {
         padding: 10px 0 20px;
-        margin-top: 7vh;
+        margin-top: 32px;
     }
 
     .table td {
@@ -118,8 +229,13 @@
 }
 
 @media (max-width: 767px) {
-    .sliderImage {
-        height: 280px;
+    .frame {
+        height: 240px;
+    }
+
+    .nav {
+        width: 36px;
+        height: 36px;
     }
 
     .table {
@@ -142,23 +258,29 @@
 
 @media (max-width: 575px) {
     .slider {
-        margin-top: 15px;
+        margin-top: 16px;
     }
 
-    .sliderImage {
-        height: 190px;
-        border-radius: 10px;
+    .frame {
+        height: 200px;
     }
 
-    .underSliderText {
-        font-size: 12px;
-        margin-top: 15px;
-        width: 100%;
+    .lead {
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .note h2 {
+        font-size: 18px;
+    }
+
+    .note p {
+        font-size: 14px;
     }
 
     .repairServicesSection {
         padding: 10px 0 20px;
-        margin-top: 4vh;
+        margin-top: 28px;
     }
 
     .table {
@@ -184,18 +306,18 @@
         margin-right: 8px;
     }
 
+    .openButton,
     .popupButton {
-        margin-top: 20px;
         width: 200px;
-        height: 34px;
-        border-radius: 8px;
+        height: 38px;
+        border-radius: 10px;
         font-size: 14px;
     }
 }
 
 @media (max-width: 390px) {
-    .sliderImage {
-        height: 160px;
+    .frame {
+        height: 170px;
     }
 
     .table {

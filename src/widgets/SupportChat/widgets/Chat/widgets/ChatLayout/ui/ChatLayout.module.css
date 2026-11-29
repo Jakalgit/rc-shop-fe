@@ -1,82 +1,133 @@
-
 .section {
-    padding: 18px;
+    min-height: 0;
+    height: 100%;
+}
+
+.header {
+    flex-shrink: 0;
+    padding: 14px 12px 14px 16px;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.24), transparent 40%),
+        linear-gradient(155deg, #6aa6ff 0%, #448aff 48%, #2d6adf 100%);
+    color: white;
+}
+
+.titleWrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
 }
 
 .header h2 {
+    margin-top: 0;
     font-size: 16px;
-    font-weight: normal;
+    font-weight: 500;
+    color: white;
 }
 
-.header button {
-    height: auto;
+:global(button).close {
+    width: 34px;
+    height: 34px;
     padding: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
 }
 
-.header svg {
-    width: 24px;
-    aspect-ratio: 1;
+:global(button).close svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
 }
 
 .chatLog {
-    flex-grow: 1;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 14px;
     overflow-x: hidden;
     overflow-y: auto;
-    margin: 8px 0;
-    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(68, 138, 255, 0.45) transparent;
 }
 
 .ribbon {
     width: 100%;
     min-height: 100%;
-    gap: 10px;
-}
-
-.clientMessage {
-    background-color: var(--foreground-color-2);
-}
-
-.supportMessage {
-    background-color: var(--foreground-color-3);
+    gap: 8px;
 }
 
 .message {
     max-width: 80%;
-    border-radius: 6px;
-    padding: 7px;
-    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.clientMessage {
+    border-bottom-right-radius: 5px;
+    background: linear-gradient(160deg, #5b98ff 0%, #448aff 100%);
     color: white;
 }
 
-.buttonSend {
-    padding: 0;
-    height: auto;
-}
-
-.buttonSend svg {
-    width: 24px;
-    aspect-ratio: 1;
-    fill: rgba(255, 255, 255, 0.6);
+.supportMessage {
+    border-bottom-left-radius: 5px;
+    background: #f2f5f9;
+    color: var(--foreground-color-3);
 }
 
 .form {
-    border-top: 1px solid rgba(255, 255, 255, 0.6);
-    padding-top: 10px;
+    flex-shrink: 0;
+    margin: 0 12px 12px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid rgba(66, 66, 66, 0.08);
+    border-radius: 16px;
+    background: #f5f8fc;
 }
 
 .textarea {
     width: 100%;
-    font-size: 14px;
-    color: white;
-    outline: none;
-    border: none;
-    resize: none;
-    line-height: 20px;
     max-height: 120px;
-    transition: height 0.2s ease;
+    padding: 8px 0;
+    border: none;
+    outline: none;
+    resize: none;
     background: none;
+    color: var(--foreground-color-3);
+    font-size: 14px;
+    line-height: 20px;
 }
 
 .textarea::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--space-color-2);
+}
+
+:global(button).buttonSend {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 12px;
+    background: var(--blue-color-1);
+}
+
+:global(button).buttonSend svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
 }

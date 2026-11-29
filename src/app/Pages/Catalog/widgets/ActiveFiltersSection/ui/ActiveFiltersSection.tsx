@@ -66,7 +66,7 @@ export const ActiveFiltersSection: React.FC<IProps> = React.memo(({data}) => {
 
 	return (
 		<section className={styles.section}>
-			<div className="flex items-center justify-between">
+			<div className={styles.header}>
 				<h2>
 					{t('title')}
 				</h2>
@@ -120,7 +120,7 @@ const PriceRange: React.FC<{ title: string, from: number, to: number}> = React.m
 	return (
 		<div className={`flex flex-col ${styles.gridCell}`}>
 			<h3>{title}</h3>
-			<div className={`flex items-center manrope fw-bold ${styles.priceRange}`}>
+			<div className={`flex items-center flex-wrap manrope fw-bold ${styles.priceRange}`}>
 				<p>{t('priceRange.from')} {formatPrice(from, 2)}</p>
 				<RangeIcon/>
 				<p>{t('priceRange.to')} {formatPrice(to, 2)}</p>
@@ -134,7 +134,7 @@ const TagGroup: React.FC<{title: string, names: string[]}> = React.memo(({ title
 	return (
 		<div className={`flex flex-col ${styles.gridCell}`}>
 			<h3>{title}</h3>
-			<ul className={`flex flex-wrap overflow-hidden ${styles.tagList}`}>
+			<ul className={`flex flex-wrap ${styles.tagList}`}>
 				{names.map((name, index) =>
 					<li
 						key={index}

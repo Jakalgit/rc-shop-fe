@@ -3,7 +3,7 @@
 import React from "react";
 import styles from './WelcomeLayout.module.css';
 import {useTranslations} from "next-intl";
-import Button from "@/components/buttons/Button";
+import Button, {ButtonFillEnum} from "@/components/buttons/Button";
 import Cookies from "universal-cookie";
 import { motion } from "framer-motion";
 import { v4 as uuidv4 } from 'uuid';
@@ -51,28 +51,37 @@ export const WelcomeLayout: React.FC<LayoutProps> = React.memo(({ setLayout }) =
 		<motion.section
 			initial={{ opacity: 0 }}
 			animate={{ opacity: 1 }}
-			className="relative flex items-center justify-center w-full h-full"
+			className={styles.screen}
 		>
-			<h2 className={`absolute ${styles.welcome}`}>
-				{t('welcome')}
-			</h2>
-			<section className={`flex flex-col ${styles.section}`}>
+			<div className={styles.hero}>
+				<h2 className={styles.welcome}>
+					{t('welcome')}
+				</h2>
+			</div>
+			<section className={styles.section}>
 				<h3>
 					{t('addressYou')}
 				</h3>
 				<div className={styles.inputWrapper}>
 					<input
-						className="w-full text-center"
+						className="w-full"
 						value={name}
 						onChange={(e) => setName(e.target.value)}
 						type="text"
 						placeholder={t('namePlaceholder')}
+						onKeyDown={(event) => {
+							if (event.key === "Enter") {
+								event.preventDefault();
+								void handleClickNext();
+							}
+						}}
 					/>
 				</div>
 				<Button
 					title={t('buttonNext.title')}
 					aria-label={t('buttonNext.ariaLabel')}
 					className={styles.buttonNext}
+					fill={ButtonFillEnum.LIGHT}
 					onClick={handleClickNext}
 					loading={loadingButton}
 				>

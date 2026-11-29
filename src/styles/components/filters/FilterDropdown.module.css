@@ -1,46 +1,61 @@
-
 .filter {
-    border: 1px solid var(--foreground-color);
-    border-radius: 12px;
     overflow: hidden;
+    border: 1px solid rgba(66, 66, 66, 0.1);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(33, 33, 33, 0.04);
 }
 
-.filterButton {
-    padding: 0 12px 0 18px;
-    background-color: var(--foreground-color);
-    color: white;
-    font-size: 16px;
-    height: 40px;
-    border-radius: 0 !important;
+.filterOpen {
+    border-color: rgba(68, 138, 255, 0.4);
 }
 
-.filterButton:active {
-    scale: none !important;
+:global(button).filterButton {
+    height: 44px;
+    padding: 0 12px 0 16px;
+    border-radius: 0;
+    background: #fff;
+    color: var(--foreground-color-3);
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.filterButton svg {
-    fill: white;
-    width: 22px;
-    transition: all .2s;
+.filterOpen :global(button).filterButton {
+    background: #f3f7ff;
+}
+
+:global(button).filterButton:active {
+    scale: 1;
+}
+
+:global(button).filterButton svg {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #f2f5f9;
+    fill: var(--foreground-color-3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.filterOpen :global(button).filterButton svg {
+    background: #fff;
+    fill: var(--blue-color-1);
 }
 
 .contentWrapper {
-    padding: 14px 18px;
+    padding: 12px 14px 14px;
 }
 
 @media (max-width: 1199px) {
-    .filter {
-        border-radius: 10px;
-    }
-
-    .filterButton {
+    :global(button).filterButton {
+        height: 40px;
         font-size: 14px;
-        height: 38px;
     }
 }
 
 @media (max-width: 575px) {
     .contentWrapper {
-        padding: 10px 14px;
+        padding: 10px 12px 12px;
     }
 }

@@ -1,27 +1,64 @@
-.welcome {
-    top: 40px;
-    font-size: 18px;
-    font-weight: 600;
+.screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
 }
 
-.buttonNext {
-    color: var(--blue-color-1);
-    font-size: 16px;
-    margin-top: 22px;
-    height: auto;
+.hero {
+    padding: 36px 24px 28px;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.28), transparent 42%),
+        linear-gradient(155deg, #6aa6ff 0%, #448aff 48%, #2d6adf 100%);
+    color: white;
+}
+
+.welcome {
+    margin-top: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.section {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 22px 26px;
 }
 
 .section h3 {
+    margin-top: 0;
     font-size: 16px;
-    font-weight: normal;
+    font-weight: 600;
+    color: var(--foreground-color-3);
 }
 
 .inputWrapper {
-    padding-bottom: 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-    margin-top: 15px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(66, 66, 66, 0.1);
+    border-radius: 14px;
+    background: #f5f8fc;
 }
 
 .inputWrapper input {
-    color: white;
+    color: var(--foreground-color-3);
+    background: transparent;
+    border: none;
+    font-size: 15px;
+}
+
+.inputWrapper input::placeholder {
+    color: var(--space-color-2);
+}
+
+:global(button).buttonNext {
+    width: 100%;
+    height: 46px;
+    margin-top: 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
 }

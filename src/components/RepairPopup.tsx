@@ -1,6 +1,7 @@
 "use client";
 
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
+import {createPortal} from "react-dom";
 import Button from "@/components/buttons/Button";
 import {AnimatePresence, motion} from "framer-motion";
 import {useTranslations} from "next-intl";
@@ -11,9 +12,10 @@ import Input from "@/components/Input";
 import Textarea from "@/components/Textarea";
 import {createRequest} from "@/api/user-request/api";
 
-const RepairPopup = () => {
+const RepairPopup = ({ label }: { label?: string }) => {
 
 	const t = useTranslations("RepairPage");
+	const buttonLabel = label || t("buttonOpenPopup.title");
 
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -22,6 +24,25 @@ const RepairPopup = () => {
 	const [comment, setComment] = useState("");
 
 	const [buttonSendLoading, setButtonSendLoading] = useState(false);
+	const [mounted, setMounted] = useState(false);
+
+	useEffect(() => {
+		setMounted(true);
+	}, []);
+
+	useEffect(() => {
+		if (!isOpen) return;
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setIsOpen(false);
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.body.style.overflow = previousOverflow;
+			document.removeEventListener("keydown", onKeyDown);
+		};
+	}, [isOpen]);
 
 	const sendRequest = async () => {
 		try {
@@ -41,16 +62,7 @@ const RepairPopup = () => {
 		setButtonSendLoading(false);
 	}
 
-	return (
-		<>
-			<Button
-				title={t("buttonOpenPopup.title")}
-				aria-label={t("buttonOpenPopup.ariaLabel")}
-				onClick={() => setIsOpen(true)}
-				className={stylesRepairPage.popupButton}
-			>
-				{t("buttonOpenPopup.title")}
-			</Button>
+	const popup = (
 			<AnimatePresence>
 				{isOpen && (
 					<>
@@ -60,18 +72,21 @@ const RepairPopup = () => {
 							exit={{ opacity: 0 }}
 							className={styles.popupBackground}
 							aria-hidden="true"
+							onClick={() => setIsOpen(false)}
 						/>
 						<motion.div
-							initial={{ opacity: 0, marginTop: 80 }}
-							animate={{ opacity: 1, marginTop: 0 }}
-							exit={{ opacity: 0, marginTop: 80 }}
+							initial={{ opacity: 0, x: "-50%", y: "-42%", scale: 0.96 }}
+							animate={{ opacity: 1, x: "-50%", y: "-50%", scale: 1 }}
+							exit={{ opacity: 0, x: "-50%", y: "-46%", scale: 0.98 }}
+							transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+							style={{ top: "50%", left: "50%" }}
+							role="dialog"
 							aria-modal="true"
 							aria-labelledby="repair-popup-title"
-							aria-describedby="repair-popup-desc"
 							className={`flex flex-col ${styles.popupContent}`}
 						>
 							<div className={`flex items-center justify-between ${styles.popupHead}`}>
-								<h2 id="repair-popup-titl">
+								<h2 id="repair-popup-title">
 									{t("repairPopup.title")}
 								</h2>
 								<Button
@@ -116,6 +131,19 @@ const RepairPopup = () => {
 					</>
 				)}
 			</AnimatePresence>
+	);
+
+	return (
+		<>
+			<Button
+				title={buttonLabel}
+				aria-label={buttonLabel}
+				onClick={() => setIsOpen(true)}
+				className={stylesRepairPage.openButton}
+			>
+				{buttonLabel}
+			</Button>
+			{mounted && createPortal(popup, document.body)}
 		</>
 	);
 };

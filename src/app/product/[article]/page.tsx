@@ -9,8 +9,8 @@ import ProductSlider from "@/components/product/ProductSlider";
 import ProductActions from "@/components/product/ProductActions";
 import SimilarProducts from "@/components/product/SimilarProducts";
 import {getProducts} from "@/api/products/api";
-import NotFound from "next/dist/client/components/not-found-error";
 import {cookies} from "next/headers";
+import {notFound} from "next/navigation";
 import {
 	formatSchemaPrice,
 	getAvailabilityUrl,
@@ -75,7 +75,7 @@ export default async function ProductPage({params}: {params: Promise<{ article: 
 	const response = await getProducts({article, unavailable: Number(true), limit: 1}, act);
 
 	if (response.records.length === 0) {
-		return NotFound();
+		notFound();
 	}
 
 	const images = response.records[0].images.map(el => el.filename);

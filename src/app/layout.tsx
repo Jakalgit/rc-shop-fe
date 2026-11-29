@@ -17,17 +17,23 @@ import {getSiteUrl} from "@/shared/lib/schema/offerMicrodata";
 
 const geologica = Geologica({
   variable: "--font-geologica",
-  subsets: ["cyrillic"]
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
-  subsets: ["cyrillic"],
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
-  subsets: ["cyrillic"],
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const siteDescription = "Маркетплейс радиоуправляемых моделей: автомобили, самолёты, квадрокоптеры, запчасти и аксессуары. Широкий выбор, доставка, выгодные цены.";

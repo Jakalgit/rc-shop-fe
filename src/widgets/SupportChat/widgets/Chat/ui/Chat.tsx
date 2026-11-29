@@ -60,9 +60,10 @@ export const Chat: React.FC<ChatProps> = React.memo(({ visible, setVisible }) =>
 				{visible && (
 					<motion.dialog
 						className={styles.chat}
-						initial={{opacity: 0, transform: 'translateX(100%)'}}
-						animate={{opacity: 1, transform: 'none'}}
-						exit={{opacity: 0, transform: 'translateX(100%)'}}
+						initial={{opacity: 0, y: 18, scale: 0.96}}
+						animate={{opacity: 1, y: 0, scale: 1}}
+						exit={{opacity: 0, y: 12, scale: 0.98}}
+						transition={{duration: 0.28, ease: [0.22, 1, 0.36, 1]}}
 						ref={dialogRef}
 						aria-labelledby="support-chat-title"
 					>

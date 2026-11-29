@@ -20,7 +20,7 @@ const FilterDropdown: React.FC<IProps> = ({ title, children, isFilterOpen, onCli
 
 	return (
 		<fieldset
-			className={styles.filter}
+			className={`${styles.filter} ${isFilterOpen ? styles.filterOpen : ""}`}
 		>
 			<legend className="m-0">
 				<Button

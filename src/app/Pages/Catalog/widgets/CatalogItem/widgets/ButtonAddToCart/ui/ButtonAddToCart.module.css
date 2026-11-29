@@ -1,10 +1,11 @@
 
 .addToCart {
+    width: 100%;
     margin-top: 10px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     color: white;
-    height: 30px;
+    height: 34px;
     background-color: var(--foreground-color);
 }
 

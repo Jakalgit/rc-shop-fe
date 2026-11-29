@@ -31,22 +31,13 @@ export const ClearFinderSection: React.FC<IProps> = React.memo(({ finder, maxPri
 		window.location.href = url;
 	}, [minPrice, maxPrice, tagIds]);
 
-	const formatFinderRequest = useCallback((text: string) => {
-		if (text.length > 25) {
-			text = text.slice(0, 25);
-			return `${text}...`;
-		}
-
-		return text;
-	}, [])
-
 	return (
 		<>
 			{finder && (
-				<section className={`flex items-center justify-between ${styles.finderBlock}`}>
+				<section className={styles.finderBlock}>
 					<p>
 						{t.rich("finderRequest", {
-							request: formatFinderRequest(finder),
+							request: finder,
 							bold: (chunk) => <span className="fw-bold">{chunk}</span>
 						})}
 					</p>

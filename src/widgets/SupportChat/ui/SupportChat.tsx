@@ -18,7 +18,7 @@ export const SupportChat = React.memo(() => {
 			<Button
 				title={t('buttonOpen.title')}
 				aria-label={t('buttonOpen.ariaLabel')}
-				className={`fixed ${styles.buttonOpen}`}
+				className={`fixed ${styles.buttonOpen} ${isOpen ? styles.buttonHidden : ""}`}
 				aria-haspopup="dialog"
 				aria-expanded={isOpen}
 				onClick={() => setIsOpen(true)}

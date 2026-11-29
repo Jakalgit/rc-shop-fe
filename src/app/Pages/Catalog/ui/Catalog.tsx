@@ -77,24 +77,28 @@ export const Catalog = async ({ searchParams }: { searchParams: Promise<{ [key: 
 	const panelButtons = [
 		{
 			translateName: "buttonNovelty",
+			cardStyle: styles.noveltyCard,
 			wrapperStyle: styles.noveltyIconWrapper,
 			icon: <NewIcon />,
 			href: '/catalog?tagIds=1'
 		},
 		{
 			translateName: "buttonPopular",
+			cardStyle: styles.popularCard,
 			wrapperStyle: styles.popularIconWrapper,
 			icon: <StarIcon />,
 			href: '/catalog?tagIds=2'
 		},
 		{
 			translateName: "buttonPromotions",
+			cardStyle: styles.promotionsCard,
 			wrapperStyle: styles.promotionsIconWrapper,
 			icon: <PercentIcon />,
 			href: '/catalog?tagIds=3'
 		},
 		{
 			translateName: "buttonRepair",
+			cardStyle: styles.repairCard,
 			wrapperStyle: styles.repairIconWrapper,
 			icon: <RepairIcon />,
 			href: '/repair'
@@ -127,7 +131,7 @@ export const Catalog = async ({ searchParams }: { searchParams: Promise<{ [key: 
 								key={index}
 								title={t(`panels.${button.translateName}.title`)}
 								aria-label={t(`panels.${button.translateName}.ariaLabel`)}
-								className="flex flex-col items-start justify-start bg-white"
+								className={`flex flex-col items-start justify-between ${button.cardStyle}`}
 								href={button.href}
 							>
 								{t(`panels.${button.translateName}.title`)}

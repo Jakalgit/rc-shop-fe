@@ -64,12 +64,13 @@ export const CatalogItem: React.FC<IProps>  = React.memo(async ({ item }) => {
 					</span>
 				)}
 			</div>
-			<a style={{textAlign: "center"}} href={`/product/${encodeURIComponent(item.article)}`}>
+			<a className={styles.photoLink} href={`/product/${encodeURIComponent(item.article)}`}>
 				<ProductImage
 					width={500}
 					height={500}
 					src={`${process.env.NEXT_PUBLIC_CLOUD_URL}/${item.images[0].filename}`}
 					alt={item.name}
+					className={styles.photo}
 				/>
 			</a>
 			<p className={`fw-bold text-center ${styles.article}`}>

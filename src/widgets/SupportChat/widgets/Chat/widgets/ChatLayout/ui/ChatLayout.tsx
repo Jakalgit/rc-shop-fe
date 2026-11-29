@@ -133,15 +133,19 @@ export const ChatLayout: React.FC<ChatLayoutProps> = React.memo(({ messages, set
 			className={`relative flex flex-col w-full h-full ${styles.section}`}
 		>
 			<header className={`flex items-center justify-between ${styles.header}`}>
-				<h2 id="support-chat-title">
-					{t('header')}&nbsp;
-					<span className="fw-bold">
-						WORK-RC
-					</span>
-				</h2>
+				<div className={styles.titleWrap}>
+					<span className={styles.avatar} aria-hidden="true">RC</span>
+					<h2 id="support-chat-title">
+						{t('header')}&nbsp;
+						<span className="fw-bold">
+							WORK-RC
+						</span>
+					</h2>
+				</div>
 				<Button
 					title={tChat('buttonClose.title')}
 					aria-label={tChat('buttonClose.ariaLabel')}
+					className={styles.close}
 					onClick={() => setVisible(false)}
 				>
 					<CloseIcon/>

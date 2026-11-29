@@ -1,25 +1,51 @@
 
 .panelsGrid {
-    gap: 30px;
+    gap: 16px;
     grid-template-columns: repeat(4, 1fr);
-    margin: 24px 0 41px;
+    margin: 8px 0 28px;
 }
 
 .panelsGrid a {
-    height: 140px;
-    border-radius: 15px;
-    border: 1px solid var(--space-color-1);
-    padding: 14px 18px;
-    gap: 10px;
-    font-size: 22px;
+    height: 128px;
+    padding: 16px 16px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(66, 66, 66, 0.08);
+    box-shadow: 0 8px 20px rgba(33, 33, 33, 0.05);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--foreground-color-3);
     cursor: pointer;
-    color: black;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panelsGrid a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(33, 33, 33, 0.08);
+    filter: none;
+}
+
+.noveltyCard {
+    background: linear-gradient(165deg, #e9fbfc 0%, #ffffff 62%);
+}
+
+.popularCard {
+    background: linear-gradient(165deg, #fff6df 0%, #ffffff 62%);
+}
+
+.promotionsCard {
+    background: linear-gradient(165deg, #ffefef 0%, #ffffff 62%);
+}
+
+.repairCard {
+    background: linear-gradient(165deg, #f1f1f1 0%, #ffffff 62%);
 }
 
 .buttonIconWrapper {
-    width: 80px;
-    height: 40px;
-    border-radius: 20px;
+    width: 72px;
+    height: 36px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(33, 33, 33, 0.08);
 }
 
 .noveltyIconWrapper {
@@ -100,17 +126,23 @@
     }
 }
 
+@media (hover: none) {
+    .panelsGrid a:hover {
+        transform: none;
+        box-shadow: 0 8px 20px rgba(33, 33, 33, 0.05);
+    }
+}
+
 @media (max-width: 530px) {
     .panelsGrid {
         gap: 10px;
     }
 
-    .panelsGrid button {
-        height: 100px;
-        border-radius: 12px;
-        padding: 10px 14px;
-        gap: 8px;
-        font-size: 18px;
+    .panelsGrid a {
+        height: 104px;
+        border-radius: 14px;
+        padding: 12px;
+        font-size: 15px;
     }
 
     .popularIconWrapper svg {

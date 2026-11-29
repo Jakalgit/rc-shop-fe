@@ -44,17 +44,19 @@
 }
 
 .popup {
-    background-color: white;
-    border-radius: 20px;
-    height: 70vh;
-    width: 80%;
-    padding: 20px;
     display: flex;
     flex-direction: column;
+    width: min(440px, 92vw);
+    height: min(74vh, 680px);
+    padding: 16px;
+    border-radius: 20px;
+    background: #f7f9fc;
+    box-shadow: 0 20px 48px rgba(33, 33, 33, 0.18);
 }
 
 .head {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+    padding: 2px 2px 0;
 }
 
 .head h2 {

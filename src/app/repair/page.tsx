@@ -8,6 +8,11 @@ import RepairPopup from "@/components/RepairPopup";
 import parse from 'html-react-parser';
 import "@/styles/globals.css";
 import {getRepairServices} from "@/api/repair-service/api";
+import {getRepairSlides} from "@/api/repair-slider/api";
+import {getPageBlocks} from "@/api/page-blocks/api";
+import {PageBlockResponse, PageEnum} from "@/api/page-blocks/types";
+import {RepairSlideResponse} from "@/api/repair-slider/types";
+import {RichText} from "@/widgets/RichText";
 
 export async function generateMetadata({ params }: {params: Promise<{locale: string}>}) {
 	const { locale } = await params;
@@ -32,21 +37,55 @@ export default async function RepairPage() {
 
 	const t = await getTranslations("RepairPage");
 
-	const response = await getRepairServices();
+	const [services, slides, blocks] = await Promise.all([
+		getRepairServices(),
+		getRepairSlides().catch(() => [] as RepairSlideResponse[]),
+		getPageBlocks(PageEnum.REPAIR).catch(() => [] as PageBlockResponse[]),
+	]);
+
+	const phrase = blocks[0]?.description;
+	const buttonLabel = blocks[1]?.title;
+	const noteTitle = blocks[2]?.title;
+	const noteBody = blocks[2]?.description;
 
 	return (
 		<MotionMain>
 			<section>
 				<Container>
 					<h1 className="headText">{t("head")}</h1>
-					<RepairSlider />
+					<RepairSlider slides={slides} />
 					<div className="flex justify-center">
-						<p className={styles.underSliderText}>
-							{t.rich("text1", {
-								bold: (chunks) => <span className="fw-bold">{chunks}</span>
-							})}
+						<p className={styles.lead}>
+							{phrase
+								? <RichText text={phrase} />
+								: t.rich("text1", {
+									bold: (chunks) => <strong>{chunks}</strong>
+								})}
 						</p>
 					</div>
+					<div className={styles.actions}>
+						<RepairPopup label={buttonLabel} />
+					</div>
+					{(noteTitle || noteBody) && (
+						<article className={styles.note}>
+							{noteTitle && <h2>{noteTitle}</h2>}
+							{noteBody && (
+								<p>
+									<RichText text={noteBody} />
+								</p>
+							)}
+						</article>
+					)}
+					{!noteTitle && !noteBody && (
+						<article className={styles.note}>
+							<h2>Сроки</h2>
+							<p>
+								{t.rich("text2", {
+									bold: (chunks) => <strong>{chunks}</strong>
+								})}
+							</p>
+						</article>
+					)}
 				</Container>
 			</section>
 			<section>
@@ -60,7 +99,7 @@ export default async function RepairPage() {
 								</tr>
 							</thead>
 							<tbody>
-								{response.map((item, i) =>
+								{services.map((item, i) =>
 									<tr key={i}>
 										<td className="flex items-center justify-center">
 											<div className={styles.tableCircle}/>
@@ -73,14 +112,6 @@ export default async function RepairPage() {
 						</table>
 					</Container>
 				</div>
-				<Container className="flex flex-col items-center">
-					<p className={styles.underSliderText}>
-						{t.rich("text2", {
-							bold: (chunks) => <span className="fw-bold">{chunks}</span>
-						})}
-					</p>
-					<RepairPopup/>
-				</Container>
 			</section>
 		</MotionMain>
 	)

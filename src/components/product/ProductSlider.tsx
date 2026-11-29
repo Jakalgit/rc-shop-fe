@@ -1,8 +1,8 @@
 "use client";
 
-import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import styles from "@/styles/components/Slider.module.css";
-import Image from "next/image";
+import imageStyles from "@/components/product/ProductImage.module.css";
 import {ProductImage, ProductImageCover} from "@/components/product/ProductImage";
 import {motion, AnimatePresence} from "framer-motion";
 import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
@@ -19,59 +19,34 @@ interface IProps {
 const ProductSlider: React.FC<IProps> = ({ images, imageAlt = "Фото товара" }) => {
 
 	const [loadingImages, setLoadingImages] = useState<boolean>(true);
-
 	const [index, setIndex] = useState(0);
-	const [listWidth, setListWidth] = useState(0);
 	const [isOpenPopup, setIsOpenPopup] = useState(false);
 
-	const wrapperRef = useRef<HTMLDivElement>(null);
-	const intervalRef = useRef<NodeJS.Timeout | null>(null);
+	const count = images.length;
 
-	const updateIndex = (index: number) => {
-		setIndex(index);
-		if (intervalRef.current) {
-			clearInterval(intervalRef.current);
-			intervalRef.current = genInterval();
-		}
-	}
-
-	const genInterval = () => {
-		return setInterval(() => {
-			setIndex(prevState => (prevState + 1) % images.length);
-		}, 10000);
-	}
+	const updateIndex = (nextIndex: number) => {
+		if (count === 0) return;
+		setIndex(((nextIndex % count) + count) % count);
+	};
 
 	const openImagePopup = () => {
+		if (loadingImages || count === 0) return;
 		setIsOpenPopup(true);
-	}
+	};
 
 	const closeImagePopup = () => {
 		setIsOpenPopup(false);
-	}
+	};
 
 	useEffect(() => {
-		return () => {
-			if (intervalRef.current) {
-				clearInterval(intervalRef.current);
-			}
-		}
-	}, []);
+		if (isOpenPopup || count < 2) return;
 
-	useEffect(() => {
-		if (wrapperRef.current) {
-			setListWidth(wrapperRef.current.clientWidth);
-		}
-	}, [wrapperRef.current]);
+		const id = window.setInterval(() => {
+			setIndex((prev) => (prev + 1) % count);
+		}, 10000);
 
-	useEffect(() => {
-		if (isOpenPopup) {
-			if (intervalRef.current) {
-				clearInterval(intervalRef.current);
-			}
-		} else {
-			intervalRef.current = genInterval();
-		}
-	}, [isOpenPopup]);
+		return () => window.clearInterval(id);
+	}, [isOpenPopup, count, index]);
 
 	const imageUrls = useMemo(
 		() => images.map((filename) => `${process.env.NEXT_PUBLIC_CLOUD_URL}/${filename}`),
@@ -83,6 +58,8 @@ const ProductSlider: React.FC<IProps> = ({ images, imageAlt = "Фото това
 	}, []);
 
 	usePreloadImagesWithCallback(imageUrls, handleImagesLoaded);
+
+	const currentSrc = imageUrls[index] ?? "";
 
 	return (
 		<>
@@ -98,71 +75,94 @@ const ProductSlider: React.FC<IProps> = ({ images, imageAlt = "Фото това
 					scrollToZoom: true,
 				}}
 				index={index}
-				slides={images.map(el => ({src: `${process.env.NEXT_PUBLIC_CLOUD_URL}/${el}`}))}
+				slides={imageUrls.map((src) => ({src}))}
 			/>
-			<div
-				ref={wrapperRef}
-				className="flex flex-col w-full"
-			>
-				<div className="flex">
-					<button
-						className={`duration-300 ${styles.button}`}
-						onClick={() => updateIndex(index === 0 ? images.length - 1 : index - 1)}
-						disabled={loadingImages}
+			<div className={styles.gallery}>
+				<div className={styles.stage}>
+					{count > 1 && (
+						<button
+							type="button"
+							className={`${styles.navBtn} ${styles.navPrev}`}
+							onClick={() => updateIndex(index - 1)}
+							aria-label="Предыдущее фото"
+							title="Предыдущее фото"
+						>
+							<ChevronRightIcon style={{transform: "rotate(180deg)"}}/>
+						</button>
+					)}
+					<div
+						className={styles.stageFrame}
+						onClick={openImagePopup}
+						role={loadingImages ? undefined : "button"}
+						tabIndex={loadingImages ? undefined : 0}
+						onKeyDown={(event) => {
+							if (event.key === "Enter" || event.key === " ") {
+								event.preventDefault();
+								openImagePopup();
+							}
+						}}
 					>
-						<ChevronRightIcon style={{transform: "rotate(180deg)"}}/>
-					</button>
-					<div className={`relative flex justify-center flex-grow ${styles.imageWrapper}`}>
 						{loadingImages && <ProductImageCover />}
 						<AnimatePresence initial={false}>
-							{!loadingImages && (
+							{!loadingImages && currentSrc && (
 								<motion.div
-									key={index}
-									className="absolute"
-									style={{transform: 'translateX(-50%)'}}
-									initial={{opacity: 0, y: 50}}
+									key={currentSrc}
+									className={styles.stageSlide}
+									initial={{opacity: 0, y: 24}}
 									animate={{opacity: 1, y: 0}}
-									exit={{opacity: 0, y: -50}}
-									transition={{duration: 0.5}}
-									onClick={openImagePopup}
+									exit={{opacity: 0, y: -24}}
+									transition={{duration: 0.35}}
 								>
-									<Image
-										src={`${process.env.NEXT_PUBLIC_CLOUD_URL}/${images[index]}`}
+									<ProductImage
+										src={currentSrc}
 										alt={imageAlt}
-										width={500}
-										height={500}
-										className={styles.currentImage}
+										fill
+										sizes="(max-width: 767px) 80vw, 420px"
+										className={styles.containImage}
+										frameClassName={imageStyles.stretch}
+										style={{objectFit: "contain"}}
 									/>
 								</motion.div>
 							)}
 						</AnimatePresence>
 					</div>
-					<button
-						className={`duration-300 ${styles.button}`}
-						onClick={() => updateIndex((index + 1) % images.length)}
-						disabled={loadingImages}
-					>
-						<ChevronRightIcon/>
-					</button>
+					{count > 1 && (
+						<button
+							type="button"
+							className={`${styles.navBtn} ${styles.navNext}`}
+							onClick={() => updateIndex(index + 1)}
+							aria-label="Следующее фото"
+							title="Следующее фото"
+						>
+							<ChevronRightIcon/>
+						</button>
+					)}
 				</div>
-				<div
-					style={{maxWidth: listWidth}}
-					className={`w-full max-w-full overflow-x-auto overflow-y-hidden ${styles.slides}`}
-				>
-					<div className="flex">
-						{images.map((filename, i) =>
-							<ProductImage
+				{count > 1 && (
+					<div className={styles.thumbs} role="tablist" aria-label="Фотографии товара">
+						{images.map((filename, i) => (
+							<button
 								key={`${filename}-${i}`}
-								src={`${process.env.NEXT_PUBLIC_CLOUD_URL}/${filename}`}
-								width={500}
-								height={500}
-								alt={`${imageAlt}, фото ${i + 1}`}
-								frameStyle={i === index ? {outline: "1px solid red", borderRadius: 10} : {borderRadius: 10}}
+								type="button"
+								role="tab"
+								aria-selected={i === index}
+								aria-label={`${imageAlt}, фото ${i + 1}`}
+								className={`${styles.thumb} ${i === index ? styles.thumbActive : ""}`}
 								onClick={() => updateIndex(i)}
-							/>
-						)}
+							>
+								<ProductImage
+									src={`${process.env.NEXT_PUBLIC_CLOUD_URL}/${filename}`}
+									alt=""
+									fill
+									sizes="80px"
+									className={styles.containImage}
+									frameClassName={imageStyles.stretch}
+									style={{objectFit: "contain"}}
+								/>
+							</button>
+						))}
 					</div>
-				</div>
+				)}
 			</div>
 		</>
 	)
