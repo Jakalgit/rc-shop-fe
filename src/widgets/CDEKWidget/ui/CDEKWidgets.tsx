@@ -5,6 +5,23 @@ import {CdekOfficeAddressType, CdekDeliveryEnum, CdekTariffCode, CdekDoorAddress
 
 const CDEK_WIDGET_SRC = "https://cdn.jsdelivr.net/npm/@cdek-it/widget@3";
 
+const getCdekServicePath = () => {
+	const configured = process.env.NEXT_PUBLIC_CDEK_PHP_URL || "/service.php";
+	if (typeof window === "undefined") return configured;
+
+	try {
+		const url = new URL(configured, window.location.origin);
+		const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+		if (!isLocal && url.origin !== window.location.origin) {
+			return `${window.location.origin}/service.php`;
+		}
+	} catch {
+		return `${window.location.origin}/service.php`;
+	}
+
+	return configured;
+};
+
 export interface CDEKWidgetType {
 	open: () => void; // Method to open the widget
 }
@@ -46,7 +63,7 @@ export const CdekWidget: React.FC<CdekWidgetProps> = ({ goods, onChoosePointActi
 		},
 		apiKey: process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY, // API key for Yandex Maps
 		canChoose: true, // Ability to choose the pickup point
-		servicePath: process.env.NEXT_PUBLIC_CDEK_PHP_URL, // Path to the PHP file
+		servicePath: getCdekServicePath(),
 		hideFilters: {
 			have_cashless: false, // Control visibility of the "Cashless Payment" filter
 			have_cash: false, // Control visibility of the "Cash Payment" filter
