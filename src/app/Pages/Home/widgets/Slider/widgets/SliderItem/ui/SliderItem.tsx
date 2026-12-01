@@ -5,7 +5,7 @@ import stylesShared from "../../../shared-styles/SliderShared.module.css";
 import {AnimatePresence, motion} from "framer-motion";
 import {RichText} from "@/widgets/RichText";
 import ArrowRightIcon from "@/widgets/icons/ArrowRightIcon";
-import React, {useCallback, useEffect, useRef} from "react";
+import React, {useCallback, useEffect} from "react";
 import {SlideResponse, SliderTagEnum} from "@/api/promotion-slider/types";
 import {FastAverageColor} from "fast-average-color";
 import classNames from "classnames";
@@ -24,27 +24,36 @@ export const SliderItem: React.FC<SliderItemProps> = ({ slideIndex, currentIndex
 
 	const router = useRouter();
 
-	const imgRef = useRef<HTMLImageElement>(null);
 	const [isLightClass, setIsLightClass] = React.useState(true);
 
 	const showContent = useCallback(() => {
 		router.push(item.href);
-	}, [router])
+	}, [router, item.href])
 
 	useEffect(() => {
-		const img = imgRef.current;
-		if (!img) return;
+		const cloudUrl = process.env.NEXT_PUBLIC_CLOUD_URL;
+		if (!cloudUrl || !item.filename) return;
 
-		if (img.complete) {
-			const color = fac.getColor(img);
-			setIsLightClass(color.isLight);
-		} else {
-			img.onload = () => {
-				const color = fac.getColor(img);
-				setIsLightClass(color.isLight);
-			};
-		}
-	}, [currentIndex, imgRef]);
+		let cancelled = false;
+		const sample = new Image();
+		const src = `${cloudUrl}/${item.filename}`;
+		sample.src = `/_next/image?url=${encodeURIComponent(src)}&w=64&q=50`;
+		sample.onload = () => {
+			if (cancelled) return;
+			try {
+				setIsLightClass(fac.getColor(sample).isLight);
+			} catch {
+				setIsLightClass(true);
+			}
+		};
+		sample.onerror = () => {
+			if (!cancelled) setIsLightClass(true);
+		};
+
+		return () => {
+			cancelled = true;
+		};
+	}, [item.filename]);
 
 	const sliderTagUI: Record<Exclude<SliderTagEnum, SliderTagEnum.NONE>, { title: string, className: string }> = {
 		[SliderTagEnum.NEW]: {
@@ -131,7 +140,6 @@ export const SliderItem: React.FC<SliderItemProps> = ({ slideIndex, currentIndex
 					</motion.div>
 				</div>
 				<motion.img
-					ref={imgRef}
 					src={`${process.env.NEXT_PUBLIC_CLOUD_URL}/${item.filename}`}
 					alt={item.title || "Акция WORK-RC"}
 					className={`absolute ${styles.image} ${stylesShared.contentHeight}`}
