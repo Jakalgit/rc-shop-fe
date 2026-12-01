@@ -108,10 +108,6 @@ export default async function RootLayout({
     <html lang="ru">
     <head>
       <Script
-        src="https://cdn.jsdelivr.net/npm/@cdek-it/widget@3"
-        strategy="beforeInteractive"
-      />
-      <Script
         id="yandex-metrika"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{

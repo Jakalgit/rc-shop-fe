@@ -3,6 +3,8 @@
 import React, {useEffect, useCallback} from 'react';
 import {CdekOfficeAddressType, CdekDeliveryEnum, CdekTariffCode, CdekDoorAddressType} from "../model/types";
 
+const CDEK_WIDGET_SRC = "https://cdn.jsdelivr.net/npm/@cdek-it/widget@3";
+
 export interface CDEKWidgetType {
 	open: () => void; // Method to open the widget
 }
@@ -74,14 +76,41 @@ export const CdekWidget: React.FC<CdekWidgetProps> = ({ goods, onChoosePointActi
 	});
 
 	useEffect(() => {
-		if (document.readyState === 'complete') {
-			initializeWidget();
-		} else {
-			window.addEventListener('load', initializeWidget);
+		let cancelled = false;
+
+		const start = () => {
+			if (!cancelled) initializeWidget();
+		};
+
+		if ((window as any).CDEKWidget) {
+			start();
+			return () => {
+				cancelled = true;
+			};
 		}
 
+		let script = document.querySelector<HTMLScriptElement>(`script[src="${CDEK_WIDGET_SRC}"]`);
+		if (!script) {
+			script = document.createElement("script");
+			script.src = CDEK_WIDGET_SRC;
+			script.async = true;
+			document.body.appendChild(script);
+		}
+
+		const onLoad = () => {
+			script?.setAttribute("data-loaded", "true");
+			start();
+		};
+		const onError = () => logError("CDEK Widget script failed to load", null);
+
+		script.addEventListener("load", onLoad);
+		script.addEventListener("error", onError);
+		if (script.getAttribute("data-loaded") === "true") start();
+
 		return () => {
-			window.removeEventListener('load', initializeWidget);
+			cancelled = true;
+			script?.removeEventListener("load", onLoad);
+			script?.removeEventListener("error", onError);
 		};
 	}, [initializeWidget]);
 
