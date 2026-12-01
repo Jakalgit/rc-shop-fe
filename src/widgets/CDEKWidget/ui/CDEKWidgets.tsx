@@ -3,25 +3,6 @@
 import React, {useEffect, useCallback} from 'react';
 import {CdekOfficeAddressType, CdekDeliveryEnum, CdekTariffCode, CdekDoorAddressType} from "../model/types";
 
-const CDEK_WIDGET_SRC = "https://cdn.jsdelivr.net/npm/@cdek-it/widget@3";
-
-const getCdekServicePath = () => {
-	const configured = process.env.NEXT_PUBLIC_CDEK_PHP_URL || "/service.php";
-	if (typeof window === "undefined") return configured;
-
-	try {
-		const url = new URL(configured, window.location.origin);
-		const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
-		if (!isLocal && url.origin !== window.location.origin) {
-			return `${window.location.origin}/service.php`;
-		}
-	} catch {
-		return `${window.location.origin}/service.php`;
-	}
-
-	return configured;
-};
-
 export interface CDEKWidgetType {
 	open: () => void; // Method to open the widget
 }
@@ -63,7 +44,7 @@ export const CdekWidget: React.FC<CdekWidgetProps> = ({ goods, onChoosePointActi
 		},
 		apiKey: process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY, // API key for Yandex Maps
 		canChoose: true, // Ability to choose the pickup point
-		servicePath: getCdekServicePath(),
+		servicePath: process.env.NEXT_PUBLIC_CDEK_PHP_URL, // Path to the PHP file
 		hideFilters: {
 			have_cashless: false, // Control visibility of the "Cashless Payment" filter
 			have_cash: false, // Control visibility of the "Cash Payment" filter
@@ -93,41 +74,14 @@ export const CdekWidget: React.FC<CdekWidgetProps> = ({ goods, onChoosePointActi
 	});
 
 	useEffect(() => {
-		let cancelled = false;
-
-		const start = () => {
-			if (!cancelled) initializeWidget();
-		};
-
-		if ((window as any).CDEKWidget) {
-			start();
-			return () => {
-				cancelled = true;
-			};
+		if (document.readyState === 'complete') {
+			initializeWidget();
+		} else {
+			window.addEventListener('load', initializeWidget);
 		}
-
-		let script = document.querySelector<HTMLScriptElement>(`script[src="${CDEK_WIDGET_SRC}"]`);
-		if (!script) {
-			script = document.createElement("script");
-			script.src = CDEK_WIDGET_SRC;
-			script.async = true;
-			document.body.appendChild(script);
-		}
-
-		const onLoad = () => {
-			script?.setAttribute("data-loaded", "true");
-			start();
-		};
-		const onError = () => logError("CDEK Widget script failed to load", null);
-
-		script.addEventListener("load", onLoad);
-		script.addEventListener("error", onError);
-		if (script.getAttribute("data-loaded") === "true") start();
 
 		return () => {
-			cancelled = true;
-			script?.removeEventListener("load", onLoad);
-			script?.removeEventListener("error", onError);
+			window.removeEventListener('load', initializeWidget);
 		};
 	}, [initializeWidget]);
 
